@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAXKE – integracja z Allegro</title>
+<meta name="description" content="Dokumentacja prywatnej integracji MAXKE z Allegro REST API.">
+<style>
+  html { color-scheme: light; background: #f2f5f9; color: #17253b; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 3rem auto; padding: 1.7rem 2rem; background: white; border-radius: 1rem; }
+  h1 { margin: 0; } h2 { margin: 1.4rem 0 .4rem; font-size: 1.16rem; }
+  p { margin: .4rem 0; } ul { padding-left: 1.3rem; }
+  code { overflow-wrap: anywhere; color: #234479; }
+  @media (max-width: 540px) { main { margin: .5rem; padding: 1.15rem; } }
+</style>
+<main>
+<h1>MAXKE</h1>
+<p>Prywatna integracja z Allegro REST API dla własnego konta sprzedawcy.</p>
+
+<h2>Cel i funkcje</h2>
+<p>MAXKE umożliwia oszacowanie marży i przygotowanie ofert powiązanych z Katalogiem Produktów Allegro. Operator wyszukuje towar według GTIN, sprawdza dopasowanie i ustala cenę w PLN. Aplikacja pobiera wybrane warunki z oferty szablonowej należącej do tego samego sprzedawcy. Na polecenie operatora tworzy szkic lub zgłasza ofertę do publikacji i sprawdza stan przetwarzania.</p>
+
+<h2>Połączenie z Allegro</h2>
+<p>Połączenie wykorzystuje OAuth 2.0 Authorization Code z PKCE. Właściciel potwierdza dostęp na stronie Allegro. Usługa zapisuje poświadczenia i tokeny lokalnie na komputerze operatora, w plikach dostępnych dla użytkownika systemu. Rozszerzenie przeglądarki komunikuje się z usługą lokalną przy użyciu osobnego kodu połączenia.</p>
+
+<h2>Uprawnienia</h2>
+<ul>
+  <li><code>allegro:api:profile:read</code> służy do weryfikacji tożsamości powiązanego konta sprzedawcy.</li>
+  <li><code>allegro:api:sale:offers:read</code> umożliwia wyszukiwanie katalogu, odczyt własnej oferty wzorcowej i sprawdzanie stanu publikacji.</li>
+  <li><code>allegro:api:sale:offers:write</code> umożliwia zapis szkicu lub wysłanie oferty do publikacji po wybraniu tej czynności przez operatora.</li>
+</ul>
+
+<h2>Kontakt</h2>
+<p>Adres e-mail osoby odpowiedzialnej za integrację: <a href="mailto:charlirchenghk@gmail.com">charlirchenghk@gmail.com</a>.</p>
+</main>
+</html>
